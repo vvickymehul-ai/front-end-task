@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Northwind Goods — a modern storefront for thoughtfully designed everyday essentials." />
+  <title>Northwind Goods — Online Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to products</a>
+
+  <!-- Announcement bar -->
+  <div class="announcement">
+    Free shipping on orders over $75 &nbsp;·&nbsp; Use code <strong>SAVE10</strong> for 10% off
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Northwind Goods home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">Northwind<span>Goods</span></span>
+      </a>
+
+      <form class="search-form" id="search-form" role="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search products..." aria-label="Search products" autocomplete="off" />
+      </form>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="wishlist-btn" type="button" aria-label="Wishlist">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+          <span class="badge" id="wishlist-count" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="cart-btn" type="button" aria-label="Open shopping cart">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+          <span class="badge" id="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">New Season · 2026 Collection</p>
+        <h1>Good design for<br /><em>everyday living.</em></h1>
+        <p class="hero-sub">Considered essentials, built to last and made to feel right at home in your daily routine.</p>
+        <a class="btn btn-primary" href="#catalog">Shop the collection</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-blob"></div>
+        <div class="hero-card hero-card-a"></div>
+        <div class="hero-card hero-card-b"></div>
+        <div class="hero-card hero-card-c"></div>
+      </div>
+    </section>
+
+    <!-- Value props -->
+    <section class="perks container" aria-label="Store benefits">
+      <div class="perk"><span aria-hidden="true">✦</span> Curated quality</div>
+      <div class="perk"><span aria-hidden="true">↺</span> 30-day returns</div>
+      <div class="perk"><span aria-hidden="true">↗</span> Fast, carbon-neutral shipping</div>
+      <div class="perk"><span aria-hidden="true">◈</span> Secure checkout</div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog container" id="catalog">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Browse</p>
+          <h2>Our products</h2>
+        </div>
+        <div class="catalog-controls">
+          <label class="sort-label" for="sort-select">Sort by</label>
+          <select id="sort-select" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="category-filters" role="group" aria-label="Filter by category"></div>
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+
+      <div class="product-grid" id="product-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <h3>No products found</h3>
+        <p>Try a different search term or category.</p>
+        <button class="btn btn-secondary" id="clear-filters" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <p class="eyebrow">Stay in the loop</p>
+          <h2>New drops, straight to your inbox.</h2>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" placeholder="you@example.com" required />
+          <button class="btn btn-primary" type="button" id="newsletter-btn">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">Northwind<span>Goods</span></span>
+        </a>
+        <p class="footer-note">Thoughtfully made essentials for everyday living.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="#catalog">Shop</a>
+        <a href="#top">About</a>
+        <a href="#catalog">Support</a>
+        <a href="#newsletter-form">Contact</a>
+      </nav>
+      <p class="copyright">© 2026 Northwind Goods. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Overlay & drawers/modals -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="icon-btn close-btn" data-close type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot" id="cart-summary"></div>
+  </aside>
+
+  <!-- Wishlist drawer -->
+  <aside class="drawer" id="wishlist-drawer" role="dialog" aria-modal="true" aria-labelledby="wishlist-title" hidden>
+    <div class="drawer-head">
+      <h2 id="wishlist-title">Saved items</h2>
+      <button class="icon-btn close-btn" data-close type="button" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlist-items"></div>
+  </aside>
+
+  <!-- Product detail modal -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-content" id="product-modal-content"></div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-content checkout-content">
+      <div class="drawer-head">
+        <h2 id="checkout-title">Checkout</h2>
+        <button class="icon-btn close-btn" data-close type="button" aria-label="Close checkout">✕</button>
+      </div>
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <div class="form-row">
+          <label>Full name<input name="name" type="text" required placeholder="Alex Morgan" /></label>
+          <label>Email<input name="email" type="email" required placeholder="alex@example.com" /></label>
+        </div>
+        <label>Address<input name="address" type="text" required placeholder="123 Market Street" /></label>
+        <div class="form-row">
+          <label>City<input name="city" type="text" required placeholder="San Francisco" /></label>
+          <label>ZIP / Postal code<input name="zip" type="text" required placeholder="94105" /></label>
+        </div>
+        <label>Payment method
+          <select name="payment">
+            <option value="Card">Credit / Debit Card (demo)</option>
+            <option value="PayPal">PayPal (demo)</option>
+            <option value="Apple Pay">Apple Pay (demo)</option>
+          </select>
+        </label>
+        <div class="checkout-total" id="checkout-total"></div>
+        <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" type="button" id="place-order-btn">Place order</button>
+        <p class="demo-note">Demo store — no real payment is processed.</p>
+      </form>
+      <div id="order-confirmation" hidden></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toasts" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
